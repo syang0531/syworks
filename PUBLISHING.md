@@ -24,6 +24,14 @@ git tag v2.0.0 && git push origin v2.0.0                   # 정식 (main에서)
 태그 대신 GitHub의 Actions → Release → **Run workflow**에 버전을 넣어도 된다. 이때는 워크플로가
 태그를 직접 만든다. 정식 버전은 `main`에서만 돌릴 수 있다.
 
+> **클라우드 작업 세션은 태그를 만들 수 없다.** `git push`로도 GitHub API로도 태그 쓰기가 거부되고(403),
+> 워크플로 수동 실행도 막혀 있다. 공개 배포를 시작하는 한 걸음은 사람이 누른다 — 2.0.0-beta.1과 2.0.0 둘 다
+> Stan이 GitHub의 **Releases → Draft a new release**에서 만들었다. 아래 주소를 열어 태그와 Target을 확인하고
+> Publish를 누르면 태그가 생기고 워크플로가 돈다(워크플로가 그 릴리스에 jar와 변경 내역을 채운다).
+>
+> - 테스트: `https://github.com/syang0531/syworks/releases/new?tag=vX.Y.Z-beta.N&target=<PR 브랜치>&prerelease=1`
+> - 정식: `https://github.com/syang0531/syworks/releases/new?tag=vX.Y.Z&target=main`
+
 ## 워크플로가 하는 일 (`.github/workflows/`)
 
 | 파일 | 언제 | 무엇을 |
