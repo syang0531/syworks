@@ -4,7 +4,7 @@
 [SY World](https://github.com/syang0531/syworld) 모드팩의 핵심 모드다.
 
 Minecraft **26.2** / **NeoForge 26.2.0.88** (Java 25) · 다른 모드에 의존하지 않는다 ·
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/syworks) · MIT
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/syworldcore) · MIT
 
 ## 무엇이 들어 있나
 
