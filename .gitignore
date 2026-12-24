@@ -26,3 +26,13 @@ Thumbs.db
 
 # Claude Code (local-only)
 .claude/settings.local.json
+
+# Python tools under modules/*/tools
+__pycache__/
+*.pyc
+
+# Stray run output
+run-data/
+logs/
+crash-reports/
+*.log

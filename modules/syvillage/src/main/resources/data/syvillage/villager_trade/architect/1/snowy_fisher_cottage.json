@@ -1,0 +1,19 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 10.0
+  },
+  "merchant_predicate": {
+    "condition": "minecraft:location_check",
+    "predicate": {"biomes": "#minecraft:has_structure/village_snowy"}
+  },
+  "gives": {
+    "id": "syvillage:blueprint",
+    "components": {
+      "syvillage:drawing": {"id": "minecraft:village/snowy/houses/snowy_fisher_cottage", "w": 9, "h": 8, "d": 7, "beds": 0, "job": true}
+    }
+  },
+  "max_uses": 6.0,
+  "reputation_discount": 0.05,
+  "xp": 10.0
+}
