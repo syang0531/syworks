@@ -1,0 +1,19 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 9.0
+  },
+  "merchant_predicate": {
+    "condition": "minecraft:location_check",
+    "predicate": {"biomes": "#minecraft:has_structure/village_savanna"}
+  },
+  "gives": {
+    "id": "syvillage:blueprint",
+    "components": {
+      "syvillage:drawing": {"id": "minecraft:village/savanna/houses/savanna_small_farm", "w": 6, "h": 7, "d": 9, "beds": 0, "job": true}
+    }
+  },
+  "max_uses": 6.0,
+  "reputation_discount": 0.05,
+  "xp": 10.0
+}

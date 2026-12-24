@@ -1,0 +1,19 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 25.0
+  },
+  "merchant_predicate": {
+    "condition": "minecraft:location_check",
+    "predicate": {"biomes": "#minecraft:has_structure/village_desert"}
+  },
+  "gives": {
+    "id": "syvillage:blueprint",
+    "components": {
+      "syvillage:drawing": {"id": "minecraft:village/desert/town_centers/desert_meeting_point_1", "w": 17, "h": 6, "d": 9, "beds": 0, "job": false}
+    }
+  },
+  "max_uses": 6.0,
+  "reputation_discount": 0.05,
+  "xp": 30.0
+}
