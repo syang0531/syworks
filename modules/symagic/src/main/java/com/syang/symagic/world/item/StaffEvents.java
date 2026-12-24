@@ -1,6 +1,6 @@
 package com.syang.symagic.world.item;
 
-import com.syang.symagic.SyMagic;
+import com.syang.syworldcore.SyWorldCore;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
  * are switched off for the staff altogether ({@code Item.Properties#setNoCombineRepair} in
  * {@code ModItems}); the grid one would wipe the books from <i>both</i> staffs.
  */
-@EventBusSubscriber(modid = SyMagic.MOD_ID)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID)
 public final class StaffEvents {
 
     private StaffEvents() {

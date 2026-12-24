@@ -11,7 +11,6 @@ import com.syang.syvillage.net.SyVillageNetwork;
 import com.syang.syvillage.registry.ModVillagers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,17 +22,25 @@ import org.slf4j.LoggerFactory;
  * leaves everything a villager does to vanilla. The design lives in {@code CLAUDE.md} and
  * {@code docs/design.md}; its first invariant governs everything here, including what is absent
  * from this file: we do not simulate villagers, so there is nothing to attach to one.
+ *
+ * <p>A module of SY World Core, not a mod of its own: {@link com.syang.syworldcore.SyWorldCore}
+ * calls {@link #init}. {@code MODID} is the <b>namespace</b> of everything this module registers,
+ * kept from when it was a separate mod so that worlds made with it still load.
  */
-@Mod(SyVillage.MODID)
-public class SyVillage {
+public final class SyVillage {
 
     public static final String MODID = "syvillage";
     public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
 
-    public SyVillage(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, SyVillageConfig.SPEC);
+    private SyVillage() {
+    }
+
+    public static void init(IEventBus modBus, ModContainer container) {
+        // The file names are spelled out because the default is "<mod id>-common.toml", and the mod
+        // id is now syworldcore. Naming them keeps the settings a player already has.
+        container.registerConfig(ModConfig.Type.COMMON, SyVillageConfig.SPEC, MODID + "-common.toml");
         // How heavily a preview is painted is one player's taste, not a server's rule.
-        container.registerConfig(ModConfig.Type.CLIENT, SyVillageClientConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, SyVillageClientConfig.SPEC, MODID + "-client.toml");
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModComponents.register(modBus);

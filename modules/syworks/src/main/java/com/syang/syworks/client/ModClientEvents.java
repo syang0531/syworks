@@ -1,6 +1,6 @@
 package com.syang.syworks.client;
 
-import com.syang.syworks.SyWorks;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.syworks.client.gui.screens.IncineratorScreen;
 import com.syang.syworks.client.gui.screens.MachineScreen;
 import com.syang.syworks.registry.ModMenuTypes;
@@ -11,7 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** Client-only mod-bus events: binds every machine's menu to the shared screen, and the incinerator to its own. */
-@EventBusSubscriber(modid = SyWorks.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID, value = Dist.CLIENT)
 public final class ModClientEvents {
 
     private ModClientEvents() {

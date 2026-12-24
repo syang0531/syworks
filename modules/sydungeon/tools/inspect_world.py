@@ -24,6 +24,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import nbt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ROOT is this module (modules/sydungeon). Gradle runs from the repository root, two levels up,
+# so build/, run/ and gradle.properties are there and not here.
+REPO = os.path.dirname(os.path.dirname(ROOT))
 
 
 def chunks(region_file):
@@ -85,7 +88,7 @@ def report(world):
 
 
 def main():
-    worlds = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'run', 'saves', '*')))
+    worlds = sys.argv[1:] or sorted(glob.glob(os.path.join(REPO, 'run', 'saves', '*')))
     for w in worlds:
         if os.path.isfile(os.path.join(w, 'level.dat')):
             report(w)

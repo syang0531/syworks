@@ -1,6 +1,7 @@
 package com.syang.symagic.client;
 
 import com.syang.symagic.SyMagic;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.symagic.world.item.Spell;
 import com.syang.symagic.world.item.StaffItem;
 import net.minecraft.client.DeltaTracker;
@@ -29,7 +30,7 @@ import java.util.Optional;
  * stone alike. It sits a few pixels under where the attack indicator would be, so the two never
  * overlap.
  */
-@EventBusSubscriber(modid = SyMagic.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID, value = Dist.CLIENT)
 public final class CastBarLayer implements GuiLayer {
 
     private static final Identifier ID = Identifier.fromNamespaceAndPath(SyMagic.MOD_ID, "cast_bar");

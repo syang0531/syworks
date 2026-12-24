@@ -5,7 +5,6 @@ import com.syang.symagic.registry.ModDataComponents;
 import com.syang.symagic.registry.ModItems;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,19 +18,23 @@ import org.slf4j.LoggerFactory;
  * vanilla, and the three staff enchantments are ordinary enchantments you find at an enchanting
  * table, in a librarian's trades or in chest loot.
  *
- * <p>Minecraft 26.2 / NeoForge 26.2 (Java 25). Depends on no other mod.
+ * <p>Minecraft 26.2 / NeoForge 26.2 (Java 25).
+ *
+ * <p>A module of SY World Core, not a mod of its own: {@link com.syang.syworldcore.SyWorldCore}
+ * calls {@link #init}. {@code MOD_ID} is the <b>namespace</b> of everything this module registers,
+ * kept from when it was a separate mod so that worlds made with it still load.
  */
-@Mod(SyMagic.MOD_ID)
-public class SyMagic {
+public final class SyMagic {
 
     public static final String MOD_ID = "symagic";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public SyMagic(IEventBus modBus, ModContainer container) {
+    private SyMagic() {
+    }
+
+    public static void init(IEventBus modBus, ModContainer container) {
         ModDataComponents.register(modBus);
         ModItems.register(modBus);
         ModCreativeTabs.register(modBus);
-
-        LOGGER.info("SY Magic loaded.");
     }
 }

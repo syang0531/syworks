@@ -1,6 +1,6 @@
 package com.syang.syvillage.client;
 
-import com.syang.syvillage.SyVillage;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.syvillage.block.DraftingBoards;
 import com.syang.syvillage.block.DraftingTableEntity;
 import com.syang.syvillage.build.Outline;
@@ -45,7 +45,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  * be there do not each need to shout. How far you see through either is
  * {@link SyVillageClientConfig}, which the board's own sliders write.
  */
-@EventBusSubscriber(modid = SyVillage.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID, value = Dist.CLIENT)
 public final class PreviewGizmos {
 
     private PreviewGizmos() {}

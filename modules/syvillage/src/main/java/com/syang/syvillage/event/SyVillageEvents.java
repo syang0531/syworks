@@ -1,6 +1,6 @@
 package com.syang.syvillage.event;
 
-import com.syang.syvillage.SyVillage;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.syvillage.build.Raise;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * came out because a player standing in their own village at night can already see that, and
  * this mod only adds what they cannot do themselves.
  */
-@EventBusSubscriber(modid = SyVillage.MODID)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID)
 public final class SyVillageEvents {
 
     private SyVillageEvents() {}

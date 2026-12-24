@@ -39,7 +39,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAVES = os.path.join(ROOT, 'run', 'saves')
+# ROOT is this module (modules/sydungeon). Gradle runs from the repository root, two levels up,
+# so build/, run/ and gradle.properties are there and not here.
+REPO = os.path.dirname(os.path.dirname(ROOT))
+SAVES = os.path.join(REPO, 'run', 'saves')
 SRC = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'sydungeon', 'structure')
 PACK = 'sydungeon_workshop'
 MAX_SIDE = 48                      # a structure block cannot save more than this

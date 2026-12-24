@@ -66,8 +66,12 @@ class CatalogueTest {
     private static Path project() {
         Path at = Path.of("").toAbsolutePath();
         while (at != null) {
-            if (Files.isDirectory(at.resolve("src/main/resources/data/syvillage/structure"))) {
-                return at;
+            // The module's own directory, or the repository root above it - Gradle runs the
+            // tests from the root, where this module is modules/syvillage.
+            for (Path candidate : List.of(at, at.resolve("modules/syvillage"))) {
+                if (Files.isDirectory(candidate.resolve("src/main/resources/data/syvillage/structure"))) {
+                    return candidate;
+                }
             }
             at = at.getParent();
         }

@@ -27,6 +27,9 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ROOT is this module (modules/sydungeon). Gradle runs from the repository root, two levels up,
+# so build/, run/ and gradle.properties are there and not here.
+REPO = os.path.dirname(os.path.dirname(ROOT))
 DATA = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'sydungeon')
 NS = 'sydungeon'
 
@@ -45,11 +48,11 @@ def game_jar():
     plain one is produced by every build - CI once failed here because it looked for the
     sources jar, which is only unpacked when something asks for it."""
     version = None
-    with open(os.path.join(ROOT, 'gradle.properties'), encoding='utf-8') as f:
+    with open(os.path.join(REPO, 'gradle.properties'), encoding='utf-8') as f:
         for line in f:
             if line.startswith('minecraft_version='):
                 version = line.split('=', 1)[1].strip()
-    jars = glob.glob(os.path.join(ROOT, 'build', 'moddev', 'artifacts', '*%s*.jar' % version))
+    jars = glob.glob(os.path.join(REPO, 'build', 'moddev', 'artifacts', '*%s*.jar' % version))
     plain = [j for j in jars if not j.endswith(('-sources.jar', '-merged.jar'))]
     for candidate in plain + jars:
         z = zipfile.ZipFile(candidate)

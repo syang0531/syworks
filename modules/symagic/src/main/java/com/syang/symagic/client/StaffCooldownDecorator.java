@@ -1,6 +1,6 @@
 package com.syang.symagic.client;
 
-import com.syang.symagic.SyMagic;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.symagic.registry.ModItems;
 import com.syang.symagic.world.item.Spell;
 import com.syang.symagic.world.item.StaffItem;
@@ -29,7 +29,7 @@ import java.util.Optional;
  * rectangle vanilla's {@code GuiGraphicsExtractor#itemCooldown} would, in the same colour. Switch
  * spells and the sweep switches with them.
  */
-@EventBusSubscriber(modid = SyMagic.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID, value = Dist.CLIENT)
 public final class StaffCooldownDecorator implements IItemDecorator {
 
     @SubscribeEvent

@@ -8,6 +8,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
 displayURL = "${mod_homepage}"
+# Square, so it is the icon. 26.2 split the old logoFile into bannerFile (wide) and iconFile.
 iconFile = "logo.png"
 description = '''
 ${mod_description}
@@ -24,5 +25,36 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+# SY World Core contains these four mods and registers everything under their old ids.
+# Installed side by side, both would register the same blocks and items - so the loader
+# is told to refuse the pair and say why, instead of crashing halfway through startup.
+[[dependencies.${mod_id}]]
+modId = "syworks"
+type = "incompatible"
+reason = "SY World Core already contains SY Works. Remove the separate SY Works jar."
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "symagic"
+type = "incompatible"
+reason = "SY World Core already contains SY Magic. Remove the separate SY Magic jar."
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "syvillage"
+type = "incompatible"
+reason = "SY World Core already contains SY Village. Remove the separate SY Village jar."
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "sydungeon"
+type = "incompatible"
+reason = "SY World Core already contains SY Dungeon. Remove the separate SY Dungeon jar."
 ordering = "NONE"
 side = "BOTH"

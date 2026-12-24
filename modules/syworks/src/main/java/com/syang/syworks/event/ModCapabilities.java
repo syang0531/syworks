@@ -1,6 +1,6 @@
 package com.syang.syworks.event;
 
-import com.syang.syworks.SyWorks;
+import com.syang.syworldcore.SyWorldCore;
 import com.syang.syworks.registry.ModBlockEntities;
 import com.syang.syworks.world.level.block.ModMachine;
 import com.syang.syworks.world.level.block.entity.MachineFaceHandler;
@@ -20,7 +20,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
  * <p>Note that a hopper draining the output does <b>not</b> collect the machine's experience —
  * that is paid out only when a player takes from the output slot, as with a furnace.
  */
-@EventBusSubscriber(modid = SyWorks.MOD_ID)
+@EventBusSubscriber(modid = SyWorldCore.MOD_ID)
 public final class ModCapabilities {
 
     private ModCapabilities() {

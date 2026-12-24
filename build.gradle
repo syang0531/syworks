@@ -21,6 +21,31 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+// SY World Core is one mod built from four modules. Each keeps its own src/ tree (and its own
+// docs/ and tools/) under modules/<name>/, so the paths its notes and scripts use stay true.
+// Only what must exist once per jar lives in the root src/: the @Mod class, neoforge.mods.toml,
+// pack.mcmeta and the logo.
+def moduleNames = ['syworks', 'symagic', 'syvillage', 'sydungeon']
+
+sourceSets {
+    main {
+        java {
+            moduleNames.each { srcDir "modules/${it}/src/main/java" }
+        }
+        resources {
+            moduleNames.each { srcDir "modules/${it}/src/main/resources" }
+            // Generated resources (models, lang, recipes) live alongside hand-written ones.
+            // Datagen has one output directory, so every module's generators write here.
+            srcDir 'src/generated/resources'
+        }
+    }
+    test {
+        java {
+            moduleNames.each { srcDir "modules/${it}/src/test/java" }
+        }
+    }
+}
+
 repositories {
     mavenCentral()
     maven { url = 'https://maven.neoforged.net/releases' }
@@ -52,8 +77,10 @@ neoForge {
             clientData()
             programArguments.addAll '--mod', project.mod_id,
                     '--all',
-                    '--output', file('src/generated/resources/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath()
+                    '--output', file('src/generated/resources/').getAbsolutePath()
+            moduleNames.each {
+                programArguments.addAll '--existing', file("modules/${it}/src/main/resources/").getAbsolutePath()
+            }
         }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
@@ -66,13 +93,65 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
+
+    // Runs JUnit inside the FML environment so registries and codecs are real.
+    // SY Village's tests need BlockState and Item codecs, which cannot work against a bare classpath.
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
-// Generated resources (models, lang, recipes) live alongside hand-written ones.
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
 dependencies {
-    // Add mod/library dependencies here.
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'skipped', 'failed' }
+    // SY Village's blueprint catalogue is generated from the game's own structures by
+    // CatalogueTest, which writes it when it is missing or when this property says so, and
+    // otherwise checks it. A property forwarded here rather than a task of its own because the
+    // test task carries the module opens the game needs.
+    //
+    //   ./gradlew test -Psyvillage.writeCatalogue
+    systemProperty 'syvillage.writeCatalogue', project.hasProperty('syvillage.writeCatalogue')
+}
+
+// Checks every id in SY Dungeon's data pack against the game's own jar, and the cross-references
+// between pieces, pools, loot tables and spawner configs. This is wired into the build because
+// the two bugs it exists to catch both passed the build and only showed up in the game: a loot
+// table that silently failed to load, and a biome id that stopped the world from opening.
+// See modules/sydungeon/CLAUDE.md section 9.
+//
+// It needs the sources jar the moddev plugin unpacks, so it runs after that. Skip it with
+// -x validateData if you have no Python.
+tasks.register('validateData', Exec) {
+    group = 'verification'
+    description = 'Validates data/sydungeon ids against the Minecraft jar.'
+    dependsOn 'createMinecraftArtifacts'
+    workingDir = project.projectDir
+    // Windows ships `python`, most CI images ship `python3`.
+    def python = ['python', 'python3'].find { exe ->
+        try {
+            def probe = new ProcessBuilder(exe, '--version').redirectErrorStream(true).start()
+            probe.waitFor() == 0
+        } catch (IOException ignored) {
+            false
+        }
+    }
+    if (python == null) {
+        doFirst { throw new GradleException('validateData needs Python on PATH (or run with -x validateData)') }
+        commandLine 'cmd', '/c', 'exit', '1'   // never reached; keeps the task configurable
+    } else {
+        commandLine python, 'modules/sydungeon/tools/validate_data.py'
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'validateData'
 }
 
 // Expand ${...} placeholders in neoforge.mods.toml at build time.

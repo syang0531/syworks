@@ -32,6 +32,9 @@ from PIL import Image
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
+# ROOT is this module (modules/syworks). Gradle runs from the repository root, two levels up,
+# so build/ is there and not here.
+REPO = ROOT.parent.parent
 VBASE = TOOLS / "vanilla_base"
 DEFAULT_OUT = ROOT / "src/main/resources/assets/syworks/textures/block"
 
@@ -55,7 +58,7 @@ def ensure_furnace_bases():
     missing = [n for n in BASES if not (VBASE / f"{n}.png").exists()]
     if not missing:
         return
-    jars = [j for j in (ROOT / "build/moddev/artifacts").glob("minecraft-patched-*.jar")
+    jars = [j for j in (REPO / "build/moddev/artifacts").glob("minecraft-patched-*.jar")
             if "sources" not in j.name and "merged" not in j.name]
     if not jars:
         raise SystemExit("Vanilla client jar not found. Run a gradle task once.")

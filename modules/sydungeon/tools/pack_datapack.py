@@ -15,6 +15,9 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# ROOT is this module (modules/sydungeon). Gradle runs from the repository root, two levels up,
+# so build/, run/ and gradle.properties are there and not here.
+REPO = os.path.dirname(os.path.dirname(ROOT))
 DATA = os.path.join(ROOT, 'src', 'main', 'resources', 'data')
 
 PACK_MCMETA = {
@@ -32,7 +35,7 @@ def main():
         if not os.path.isfile(os.path.join(sys.argv[1], 'level.dat')):
             sys.exit('%s has no level.dat - is it a world folder?' % sys.argv[1])
     else:
-        out_dir = os.path.join(ROOT, 'build', 'datapack')
+        out_dir = os.path.join(REPO, 'build', 'datapack')
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, 'sydungeon.zip')
     n = 0
