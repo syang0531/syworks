@@ -8,6 +8,14 @@
 [SY Magic](modules/symagic/CHANGELOG.md) · [SY Village](modules/syvillage/CHANGELOG.md) ·
 [SY Dungeon](modules/sydungeon/CHANGELOG.md)에 그대로 있습니다.
 
+## 2.0.1
+
+- **새 로고.** 모드 목록과 CurseForge 페이지의 그림이 SY World Core 것으로 바뀌었다 —
+  가운데 코어를 던전·마을·기계·마법 네 장면이 둘러싼다
+- 모드 정보의 홈페이지 주소가 새 CurseForge 주소(`mc-mods/syworldcore`)를 가리킨다
+
+기능은 2.0.0과 같다.
+
 ## 2.0.0
 
 **SY Works가 SY World Core가 됐다.** 따로 배포하던 모드 넷을 jar 하나로 합쳤다.
