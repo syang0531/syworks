@@ -1,5 +1,9 @@
 # SY Dungeon
 
+> **SY Dungeon는 2.0.0부터 [SY World Core](../../README.md)의 모듈이다.** 따로 배포하지 않는다.
+> 아래의 CurseForge 주소·버전·설치 안내는 합치기 전 것이고, 빌드와 배포는 저장소 루트의
+> [README](../../README.md)와 [PUBLISHING](../../PUBLISHING.md)을 따른다.
+
 마인크래프트 자바 에디션 모드. **손으로 지은 조각을 직소가 이어 붙여, 매번 다른 던전을 만든다.**
 
 Minecraft **26.2** / **NeoForge 26.2.0.88** 모드 · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/sydungeon) · MIT
@@ -106,7 +110,7 @@ Minecraft **26.2** / **NeoForge 26.2.0.88** 모드 · [CurseForge](https://www.c
 | 모드로더 | NeoForge 26.2.0.88 |
 | Java | 25 |
 | modid | `sydungeon` |
-| 배포 | CurseForge — [PUBLISHING.md](PUBLISHING.md), 등록 정보는 [docs/curseforge/등록정보.md](docs/curseforge/등록정보.md) |
+| 배포 | CurseForge — [PUBLISHING.md](../../PUBLISHING.md), 등록 정보는 [docs/curseforge/등록정보.md](docs/curseforge/등록정보.md) |
 
 ```bash
 ./gradlew build        # 빌드
@@ -123,4 +127,4 @@ python tools/pack_datapack.py "<월드 경로>"
 
 ## 라이선스
 
-MIT — [LICENSE](LICENSE).
+MIT — [LICENSE](../../LICENSE).

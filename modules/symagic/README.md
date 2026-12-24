@@ -1,5 +1,9 @@
 # SY Magic
 
+> **SY Magic는 2.0.0부터 [SY World Core](../../README.md)의 모듈이다.** 따로 배포하지 않는다.
+> 아래의 CurseForge 주소·버전·설치 안내는 합치기 전 것이고, 빌드와 배포는 저장소 루트의
+> [README](../../README.md)와 [PUBLISHING](../../PUBLISHING.md)을 따른다.
+
 **지팡이 한 자루, 마법책 세 권.** 지팡이는 하나뿐이다(활·철퇴처럼 단일 티어). 바닐라 재료로 만든 마법책을
 최대 세 권 끼우고, 우클릭하면 고른 마법이 나간다. **귀환 마법책**을 자석석에 묶으면 그곳으로 돌아간다.
 
@@ -112,4 +116,4 @@ src/main/java/com/syang/symagic/
 
 ## 라이선스
 
-MIT — [LICENSE](LICENSE).
+MIT — [LICENSE](../../LICENSE).

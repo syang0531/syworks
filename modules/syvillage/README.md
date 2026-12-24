@@ -1,5 +1,9 @@
 # SY Village
 
+> **SY Village는 2.0.0부터 [SY World Core](../../README.md)의 모듈이다.** 따로 배포하지 않는다.
+> 아래의 CurseForge 주소·버전·설치 안내는 합치기 전 것이고, 빌드와 배포는 저장소 루트의
+> [README](../../README.md)와 [PUBLISHING](../../PUBLISHING.md)을 따른다.
+
 마인크래프트 자바 에디션 모드. **마을에 대해 플레이어가 할 수 없는 것만 준다.**
 
 마을을 키우는 것은 당신이다. 이 모드는 연장을 준다 — 마을 건물 전부의 도면, 떠나지 않는 골렘, 이주하는 가족.
@@ -101,4 +105,4 @@ Minecraft **26.2** / **NeoForge 26.2.0.88** 모드 · [CurseForge](https://www.c
 
 ## 라이선스
 
-MIT — [LICENSE](LICENSE).
+MIT — [LICENSE](../../LICENSE).

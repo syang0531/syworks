@@ -1,5 +1,11 @@
 # SY Village
 
+> **통합 이후 (2026-12-24).** 이 문서는 SY World Core의 `syvillage` **모듈** 지침이다. 먼저 저장소 루트의
+> `CLAUDE.md`를 읽는다.
+> - **경로는 전부 `modules/syvillage/` 기준이다** (`docs/…`, `tools/…`, `src/…`). Gradle만 루트에서 돈다
+> - 모드 ID는 `syworldcore`다. 아래의 modid `syvillage`는 이제 **네임스페이스**이고, 바꾸지 않는다
+> - 빌드·배포는 루트의 `PUBLISHING.md`를 따른다. 이 문서의 CurseForge 프로젝트·버전·태그 서술은 합치기 전 기록이다
+
 마인크래프트 자바 에디션 모드. **마을에 대해 플레이어가 할 수 없는 것만 준다.**
 
 **컨셉의 근거와 전체 설계는 `docs/concept-0.3.md`.** 이 문서는 그것의 작업 지침이다.

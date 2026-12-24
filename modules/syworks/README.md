@@ -1,5 +1,9 @@
 # SY Works
 
+> **SY Works는 2.0.0부터 [SY World Core](../../README.md)의 모듈이다.** 따로 배포하지 않는다.
+> 아래의 CurseForge 주소·버전·설치 안내는 합치기 전 것이고, 빌드와 배포는 저장소 루트의
+> [README](../../README.md)와 [PUBLISHING](../../PUBLISHING.md)을 따른다.
+
 **이미 캔 잡템을 다시 쓸모 있게 만드는 기계들.** 새 아이템은 하나도 넣지 않는다 —
 바닐라 아이템이 들어가서 바닐라 아이템으로 나온다.
 
@@ -124,4 +128,4 @@ src/main/java/com/syang/syworks/
 
 ## 라이선스
 
-MIT — [LICENSE](LICENSE).
+MIT — [LICENSE](../../LICENSE).
