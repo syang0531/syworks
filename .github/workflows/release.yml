@@ -1,18 +1,46 @@
 name: Release
 
-# Push a version tag (e.g. v0.1.0) to build the mod and publish it to CurseForge.
-#   git tag v0.1.0
-#   git push origin v0.1.0
+# Two channels, picked by the version string:
+#   2.0.0-beta.1, 2.0.0-rc.1  -> test build: GitHub pre-release + CurseForge Beta
+#   2.0.0-alpha.1             -> test build: GitHub pre-release + CurseForge Alpha
+#   2.0.0                     -> official:   GitHub Release (latest) + CurseForge Release
+#
+# Nothing is published until a dedicated server has started with the mod and created a world
+# (smoke.yml).
+#
+# Start a release either way:
+#   - push a tag:        git tag v2.0.0-beta.1 && git push origin v2.0.0-beta.1
+#   - or run it by hand: Actions -> Release -> Run workflow, enter the version.
+#     The workflow creates the tag itself, so nothing has to be pushed from a PC.
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without the v, e.g. 2.0.0-beta.1 (test) or 2.0.0 (official)'
+        required: true
+        type: string
+      curseforge:
+        description: 'Also upload to CurseForge (untick for a GitHub-only test build)'
+        required: true
+        type: boolean
+        default: true
 
 permissions:
-  contents: write   # needed to create the GitHub Release
+  contents: write   # needed to create the GitHub Release (and its tag)
+
+concurrency:
+  group: release-${{ github.event.inputs.version || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
+  smoke:
+    uses: ./.github/workflows/smoke.yml
+
   release:
+    needs: smoke
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,43 +58,115 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
 
-      # Turn the tag "v0.1.0" into the mod version "0.1.0" so the jar version always matches the tag.
-      - name: Derive version from tag
+      # Turn the tag "v2.0.0-beta.1" (or the typed-in version) into the mod version
+      # "2.0.0-beta.1" so the jar version always matches the tag, and pick the channel.
+      - name: Derive version and channel
         id: version
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="${INPUT_VERSION#v}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+            echo "::error::'$version' is not a version like 2.0.0 or 2.0.0-beta.1"
+            exit 1
+          fi
+          base="${version%%-*}"
+          case "$version" in
+            *-*alpha*) release_type=alpha; prerelease=true ;;
+            *-*)       release_type=beta;  prerelease=true ;;
+            *)         release_type=release; prerelease=false ;;
+          esac
+          {
+            echo "version=$version"
+            echo "base=$base"
+            echo "tag=v$version"
+            echo "release_type=$release_type"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+          echo "version=$version base=$base channel=$release_type"
+
+      # A hand-started run creates its own tag, so refuse one that already exists, and
+      # only let an official version come from main — test builds may come from any branch.
+      - name: Check the run is allowed
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          tag='${{ steps.version.outputs.tag }}'
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::Tag $tag already exists. Pick the next number (e.g. -beta.2)."
+            exit 1
+          fi
+          if [ '${{ steps.version.outputs.prerelease }}' = false ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Official versions are released from main only (this run is on $GITHUB_REF_NAME)."
+            exit 1
+          fi
+
+      # Pull this version's section out of CHANGELOG.md so CurseForge and the GitHub
+      # Release both show real, human-written notes instead of a bare link.
+      # Falls back to a one-line link if the version has no section (or no CHANGELOG.md).
+      - name: Extract changelog for this version
+        id: changelog
+        run: |
+          version='${{ steps.version.outputs.version }}'
+          base='${{ steps.version.outputs.base }}'
+          tag='${{ steps.version.outputs.tag }}'
+          notes_file="${RUNNER_TEMP}/changelog.md"
+          section_file="${RUNNER_TEMP}/section.md"
+          extract() {
+            awk -v header="## $1" '
+              $0 == header      { found = 1; next }
+              found && /^## /   { exit }
+              found             { print }
+            ' CHANGELOG.md > "$section_file"
+            [ -n "$(tr -d '[:space:]' < "$section_file")" ]
+          }
+          : > "$section_file"
+          # A test build like 2.0.0-beta.1 uses its own section if it has one,
+          # otherwise the section of the version it is testing (2.0.0).
+          if [ -f CHANGELOG.md ]; then
+            extract "$version" || { [ "$base" != "$version" ] && extract "$base"; } || true
+          fi
+          if [ -z "$(tr -d '[:space:]' < "$section_file")" ]; then
+            echo "No CHANGELOG.md section for ${version} — falling back to a release link."
+            echo "Release ${tag}. See https://github.com/${{ github.repository }}/releases/tag/${tag}" > "$section_file"
+          fi
+          if [ '${{ steps.version.outputs.prerelease }}' = true ]; then
+            { printf '> **테스트 버전 %s** — 정식 %s 전에 미리 확인하는 빌드입니다. 버그가 있을 수 있으니 월드를 백업해 두세요.\n\n' "$version" "$base"
+              cat "$section_file"; } > "$notes_file"
+          else
+            cp "$section_file" "$notes_file"
+          fi
+          echo "notes_file=$notes_file" >> "$GITHUB_OUTPUT"
+          echo "--- changelog for ${version} ---"
+          cat "$notes_file"
 
       - name: Build
         run: ./gradlew build -Pmod_version=${{ steps.version.outputs.version }}
 
-      - name: Extract changelog section
-        id: changelog
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          BODY=$(awk -v v="## $VERSION" '
-            $0 ~ "^" v { found=1; next }
-            found && /^## / { exit }
-            found { print }
-          ' CHANGELOG.md)
-          if [ -z "$BODY" ]; then
-            BODY="Release ${{ github.ref_name }}. See https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}"
-          fi
-          {
-            echo "body<<CHANGELOG_EOF"
-            echo "$BODY"
-            echo "CHANGELOG_EOF"
-          } >> "$GITHUB_OUTPUT"
-
       - name: Publish to CurseForge
+        if: github.event_name == 'push' || github.event.inputs.curseforge == 'true'
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          CHANGELOG: ${{ steps.changelog.outputs.body }}
-          RELEASE_TYPE: release
+          RELEASE_TYPE: ${{ steps.version.outputs.release_type }}
+        # CHANGELOG is read from the file rather than interpolated into YAML so that
+        # markdown punctuation in the notes can't break the workflow.
         # CurseForgeGradle is not configuration-cache compatible, so disable it for this task only.
-        run: ./gradlew publishCurseForge -Pmod_version=${{ steps.version.outputs.version }} --no-configuration-cache
+        run: |
+          CHANGELOG="$(cat '${{ steps.changelog.outputs.notes_file }}')" \
+            ./gradlew publishCurseForge -Pmod_version=${{ steps.version.outputs.version }} --no-configuration-cache
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          # On a hand-started run the tag does not exist yet; this creates it on the run's commit.
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.version.outputs.tag }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.prerelease == 'true' && 'false' || 'true' }}
+          body_path: ${{ steps.changelog.outputs.notes_file }}
           generate_release_notes: true
-          body: ${{ steps.changelog.outputs.body }}
-          files: build/libs/syworks-${{ steps.version.outputs.version }}.jar
+          files: build/libs/syworldcore-${{ steps.version.outputs.version }}.jar

@@ -1,6 +1,11 @@
 name: Build
 
-on: [push, pull_request]
+# Compiles the mod, runs the unit tests (SY Village) and validates SY Dungeon's data pack
+# against the game jar - all of it is part of `./gradlew build`.
+on:
+  pull_request:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
@@ -23,3 +28,10 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: syworldcore-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
