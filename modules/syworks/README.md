@@ -9,7 +9,7 @@
 
 Minecraft **26.2** / **NeoForge 26.2** (Java 25) 모드. **다른 모드에 의존하지 않는다.**
 
-[CurseForge](https://www.curseforge.com/minecraft/mc-mods/syworks) · MIT
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/syworldcore) · MIT
 
 > ### ⚠ 0.4.0은 이전 버전과 완전히 다른 모드다
 >

@@ -3,7 +3,7 @@
 배포처는 둘이다. **GitHub Releases**(이 저장소)와 **CurseForge** 프로젝트 `1604711`.
 
 > **CurseForge 프로젝트는 옛 SY Works의 것이다.** 새 프로젝트 승인을 기다리지 않으려고 이미 승인된
-> 프로젝트를 이어 쓴다. 주소는 당분간 <https://www.curseforge.com/minecraft/mc-mods/syworks> 그대로다.
+> 프로젝트를 이어 쓴다. 주소는 <https://www.curseforge.com/minecraft/mc-mods/syworldcore>로 바꾼다(slug `syworldcore`, 옛 slug는 `syworks`).
 > 프로젝트 이름·설명에 넣을 내용은 [`docs/curseforge/등록정보.md`](docs/curseforge/등록정보.md).
 
 ## 흐름
